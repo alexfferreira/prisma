@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="/favicon.svg" />
+		<script>
+			// Aplica o tema e a cor de destaque antes de desenhar a página, para não piscar.
+			try {
+				const tema = localStorage.getItem('prisma.tema');
+				const escuro = tema ? tema === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+				document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+				const cor = localStorage.getItem('prisma.destaque');
+				if (cor) document.documentElement.style.setProperty('--accent', cor);
+			} catch {}
+		</script>
+		%sveltekit.head%
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

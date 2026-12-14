@@ -1,0 +1,99 @@
+/* Padrões visuais do Prisma. As cores ficam em variáveis; a de destaque é uma só (--accent). */
+:root {
+	--accent: #4f46e5;
+	--bg: #f6f7f9;
+	--surface: #ffffff;
+	--line: #e4e7ec;
+	--text: #101828;
+	--muted: #5b6474;
+	--soft: #eef0f4;
+	--accent-text: var(--accent);
+	--perigo: #b42318;
+	color-scheme: light;
+}
+:root[data-tema='escuro'] {
+	--bg: #0f1115;
+	--surface: #171a21;
+	--line: #2a2f3a;
+	--text: #e8eaee;
+	--muted: #a0a8b6;
+	--soft: #1f232c;
+	--accent-text: color-mix(in srgb, var(--accent) 50%, white);
+	--perigo: #f97066;
+	color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+}
+h1, h2, h3, p { margin: 0; }
+a { color: var(--accent-text); }
+:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.btn {
+	height: 44px;
+	padding: 0 16px;
+	border-radius: 10px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn.primario { border-color: transparent; background: var(--accent); color: #fff; font-weight: 600; }
+.btn.perigo { color: var(--perigo); }
+.btn.icone { width: 44px; padding: 0; }
+
+.campo { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.campo > span, .rotulo { font-size: 12px; font-weight: 600; color: var(--muted); }
+.campo input, .campo select, .entrada {
+	height: 44px;
+	padding: 0 12px;
+	border-radius: 10px;
+	border: 1px solid var(--line);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+	width: 100%;
+}
+.campo input::placeholder, .entrada::placeholder { color: var(--muted); }
+.ajuda { font-size: 13px; color: var(--muted); }
+
+.cartao { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.chip {
+	display: inline-block;
+	white-space: nowrap;
+	padding: 4px 10px;
+	border-radius: 999px;
+	background: var(--soft);
+	font-size: 12px;
+	font-weight: 500;
+}
+.chip.destaque { background: transparent; border: 1px solid var(--accent-text); color: var(--accent-text); }
+.aviso { padding: 12px 14px; border-radius: 10px; background: var(--soft); font-size: 13px; }
+.erro { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--perigo); color: var(--perigo); font-size: 13px; }
+.mudo { color: var(--muted); }
+
+.rolagem { overflow-x: auto; }
+table.dados { width: 100%; border-collapse: separate; border-spacing: 0; }
+table.dados th, table.dados td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+table.dados thead th { font-size: 12px; font-weight: 600; color: var(--muted); padding: 12px 16px; }
+table.dados tbody tr:last-child > * { border-bottom: 0; }
+table.dados tbody th { font-weight: 600; }
+table.dados .acoes { text-align: right; white-space: nowrap; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

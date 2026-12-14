@@ -1,0 +1,35 @@
+# Desenvolvimento:  docker compose up -d banco      (API e frontend rodam fora do Docker, com recarga automática)
+# Homologação/produção:  docker compose up -d --build api web   (o Postgres é o servidor da rede, não este contêiner)
+services:
+  banco:
+    image: postgres:14
+    environment:
+      POSTGRES_PASSWORD: ${PRISMA_SENHA_POSTGRES:-postgres}
+      PRISMA_SENHA_DONO: ${PRISMA_SENHA_DONO}
+      PRISMA_SENHA_RW: ${PRISMA_SENHA_RW}
+      PRISMA_SENHA_CONSULTA: ${PRISMA_SENHA_CONSULTA}
+    ports:
+      - "5433:5432"
+    volumes:
+      - banco_dados:/var/lib/postgresql/data
+      - ./infra/banco/00_papeis.sql:/prisma/00_papeis.sql:ro
+      - ./infra/banco/01_banco_teste.sql:/prisma/01_banco_teste.sql:ro
+      - ./infra/banco/init-dev.sh:/docker-entrypoint-initdb.d/10-prisma.sh:ro
+
+  api:
+    build: ./api
+    env_file: .env
+    restart: unless-stopped
+    # Aplica as migrações pendentes e sobe a API.
+    command: sh -c "python -m prisma_api.cli migrar && uvicorn prisma_api.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*'"
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${PRISMA_PORTA:-8080}:80"
+
+volumes:
+  banco_dados:
